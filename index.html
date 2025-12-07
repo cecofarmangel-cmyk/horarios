@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Automatizador de Horarios Semanales</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📧 Automatizador de Horarios Semanales</h1>
+  </header>
+
+  <nav class="tabs">
+    <button id="tab-trabajadores" class="tab active" onclick="cambiarPestaña('trabajadores')">👷 Trabajadores</button>
+    <button id="tab-horarios" class="tab" onclick="cambiarPestaña('horarios')">⏰ Horarios</button>
+    <button id="tab-plantillas" class="tab" onclick="cambiarPestaña('plantillas')">💾 Plantillas</button>
+    <button id="tab-correo" class="tab" onclick="cambiarPestaña('correo')">✉️ Generar Correo</button>
+  </nav>
+
+  <main>
+    <section id="trabajadores" class="tab-content active">
+      <h2>Lista de Trabajadores</h2>
+      <form id="form-trabajador">
+        <label>
+          Nombre completo:
+          <input type="text" id="nuevo-trabajador" placeholder="Ej: Antonio García" required />
+        </label>
+        <button type="submit">➕ Añadir</button>
+      </form>
+      <ul id="lista-trabajadores"></ul>
+    </section>
+
+    <section id="horarios" class="tab-content">
+      <h2>Horarios Disponibles</h2>
+      <form id="form-horario">
+        <label>
+          Nombre del turno:
+          <input type="text" id="nombre-turno" placeholder="Ej: Mañana, Tarde, Guardia" required />
+        </label>
+        <label>
+          Rango horario:
+          <input type="text" id="rango-turno" placeholder="Ej: 7:30 a 15:00" required />
+        </label>
+        <button type="submit">➕ Añadir</button>
+      </form>
+      <ul id="lista-horarios"></ul>
+    </section>
+
+    <section id="plantillas" class="tab-content">
+      <h2>Guardar o Aplicar Plantillas</h2>
+      <form id="form-plantilla">
+        <label>
+          Nombre de la plantilla:
+          <input type="text" id="nombre-plantilla" placeholder="Ej: Semana básica" required />
+        </label>
+        <button type="submit">💾 Guardar Plantilla</button>
+      </form>
+      <h3>Plantillas guardadas</h3>
+      <ul id="lista-plantillas"></ul>
+    </section>
+
+    <section id="correo" class="tab-content">
+      <h2>Generar Correo Automático</h2>
+      <label>
+        Destinatarios (separados por coma):
+        <input type="text" id="destinatarios" placeholder="jefe@empresa.com, rrhh@empresa.com" />
+      </label>
+      <label>
+        Semana:
+        <select id="semana-select"></select>
+      </label>
+      <h3>Aplicar plantilla aquí</h3>
+      <label>
+        Seleccionar plantilla:
+        <select id="plantilla-select-correo"></select>
+      </label>
+      <button id="btn-aplicar-plantilla-correo">▶️ Aplicar plantilla</button>
+      <h3>Asignación semanal</h3>
+      <div id="asignacion-container"></div>
+      <button id="btn-generar">✉️ Abrir en Outlook</button>
+      <p id="mensaje-alerta"></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
